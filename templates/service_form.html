@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} — Службы{% endblock %}
+{% block page_heading %}{{ page_title }}{% endblock %}
+{% block content %}
+<div class="narrow-wrap">
+  <div class="page-intro compact"><div><div class="eyebrow">КАРТОЧКА КОНТАКТА</div><h1>{{ page_title }}</h1><p class="muted">Заполните основные сведения об экстренной службе.</p></div><a class="btn outline" href="{{ url_for('services') }}">← Назад</a></div>
+  <form method="post" class="panel edit-panel">
+    <div class="form-section-title">Основная информация</div>
+    <div class="form-grid">
+      <label class="span-2">Название службы <em>*</em><input name="name" required maxlength="150" value="{{ request.form.get('name', service.name if service else '') }}" placeholder="Например, Пожарная охрана"></label>
+      <label>Категория <em>*</em><select name="category_id" required><option value="">Выберите категорию</option>{% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if request.form.get('category_id', service.category_id|string if service else '') == c.id|string else '' }}>{{ c.name }}</option>{% endfor %}</select></label>
+      <label>Номер телефона <em>*</em><input name="phone" required maxlength="20" value="{{ request.form.get('phone', service.phone if service else '') }}" placeholder="+7 (000) 000-00-00"></label>
+      <label class="span-2">Адрес<input name="address" maxlength="255" value="{{ request.form.get('address', service.address if service else '') }}" placeholder="Адрес или пояснение о расположении"></label>
+      <label class="span-2">Примечания<textarea name="notes" rows="4" placeholder="Дополнительная информация">{{ request.form.get('notes', service.notes if service else '') }}</textarea></label>
+    </div>
+    <div class="form-note">Поля, отмеченные звёздочкой, обязательны для заполнения. Номер телефона должен быть уникальным.</div>
+    <div class="form-actions"><a class="btn outline" href="{{ url_for('services') }}">Отмена</a><button class="btn primary" type="submit">Сохранить запись <span>→</span></button></div>
+  </form>
+</div>
+{% endblock %}

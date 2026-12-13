@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Справочник — Службы{% endblock %}
+{% block page_heading %}Справочник служб{% endblock %}
+{% block content %}
+<div class="page-intro"><div><div class="eyebrow">КОНТАКТНАЯ БАЗА</div><h1>Экстренные службы</h1><p class="muted">Найдите нужную службу или откройте её карточку.</p></div>{% if current_user.role == 'admin' %}<a class="btn primary" href="{{ url_for('service_new') }}">＋ Добавить службу</a>{% endif %}</div>
+<form class="filter-panel" method="get">
+  <div class="search-wrap"><span>⌕</span><input name="q" value="{{ q }}" placeholder="Поиск по названию или телефону..."></div>
+  <select name="category"><option value="">Все категории</option>{% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if selected_category == c.id|string else '' }}>{{ c.name }}</option>{% endfor %}</select>
+  <select name="sort"><option value="name" {{ 'selected' if sort=='name' else '' }}>По названию</option><option value="category" {{ 'selected' if sort=='category' else '' }}>По категории</option><option value="phone" {{ 'selected' if sort=='phone' else '' }}>По телефону</option></select>
+  <button class="btn dark" type="submit">Применить</button><a class="btn outline" href="{{ url_for('services') }}">Сбросить</a>
+</form>
+<div class="table-panel">
+  <div class="table-caption"><b>Список контактов</b><span>{{ services|length }} записей найдено</span></div>
+  <div class="table-scroll"><table><thead><tr><th>СЛУЖБА</th><th>КАТЕГОРИЯ</th><th>ТЕЛЕФОН</th><th>АДРЕС</th><th></th></tr></thead><tbody>
+  {% for s in services %}
+  <tr><td><a class="service-name" href="{{ url_for('service_detail', service_id=s.id) }}">{{ s.name }}</a><small class="row-sub">ID записи: {{ s.id }}</small></td><td><span class="category-pill">{{ s.category }}</span></td><td><a class="phone-link" href="tel:{{ s.phone }}">{{ s.phone }}</a></td><td class="address-cell">{{ s.address or '—' }}</td><td><a class="row-action" href="{{ url_for('service_detail', service_id=s.id) }}">Открыть →</a></td></tr>
+  {% else %}<tr><td colspan="5"><div class="empty-state">По вашему запросу ничего не найдено.</div></td></tr>{% endfor %}
+  </tbody></table></div>
+</div>
+{% endblock %}

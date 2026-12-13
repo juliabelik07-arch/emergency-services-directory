@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}История — Службы{% endblock %}
+{% block page_heading %}История изменений{% endblock %}
+{% block content %}
+<div class="page-intro"><div><div class="eyebrow">КОНТРОЛЬ ДЕЙСТВИЙ</div><h1>Журнал изменений</h1><p class="muted">История операций с записями справочника.</p></div></div>
+<div class="table-panel"><div class="table-caption"><b>Последние операции</b><span>Показаны последние 100 событий</span></div><div class="table-scroll"><table><thead><tr><th>ДАТА И ВРЕМЯ</th><th>ПОЛЬЗОВАТЕЛЬ</th><th>ОПЕРАЦИЯ</th><th>ЗАПИСЬ</th><th>ПОДРОБНОСТИ</th></tr></thead><tbody>
+{% for e in entries %}<tr><td>{{ e.created_at }}</td><td>{{ e.full_name or 'Пользователь удалён' }}</td><td><span class="category-pill">{{ e.operation }}</span></td><td>{{ e.service_name or 'Запись удалена' }}</td><td>{{ e.details or '—' }}</td></tr>{% else %}<tr><td colspan="5"><div class="empty-state">Изменений пока не было.</div></td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

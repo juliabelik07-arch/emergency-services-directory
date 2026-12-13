@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Отчётность — Службы{% endblock %}
+{% block page_heading %}Отчётность и статистика{% endblock %}
+{% block content %}
+<div class="page-intro"><div><div class="eyebrow">АНАЛИТИКА СПРАВОЧНИКА</div><h1>Отчёт по категориям</h1><p class="muted">Количество зарегистрированных служб в каждой категории.</p></div><div class="intro-actions"><a class="btn outline" href="{{ url_for('export_report') }}">↓ Экспорт в Excel</a><button class="btn primary" onclick="window.print()">Печать отчёта</button></div></div>
+<div class="report-total"><div><span>Всего служб в справочнике</span><strong>{{ total }}</strong></div><div class="report-total-icon">▥</div></div>
+<div class="panel report-panel"><div class="panel-heading"><div><h3>Сводка по категориям</h3><p class="muted">Распределение контактных записей</p></div></div>
+<table><thead><tr><th>КАТЕГОРИЯ</th><th>КОЛИЧЕСТВО СЛУЖБ</th><th>ДОЛЯ</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><b>{{ r.category }}</b></td><td>{{ r.amount }}</td><td><div class="report-bar"><span style="width: {{ (r.amount / (total if total else 1) * 100)|round }}%"></span></div></td></tr>{% endfor %}
+<tr class="total-row"><td>Итого</td><td>{{ total }}</td><td>100%</td></tr>
+</tbody></table></div>
+{% endblock %}

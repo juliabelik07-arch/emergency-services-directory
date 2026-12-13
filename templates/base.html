@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Экстренные службы{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if current_user %}
+<div class="app-shell">
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">✚</span><span><b>Службы</b><small>ЕДИНЫЙ СПРАВОЧНИК</small></span></a>
+    <nav class="nav top-navigation">
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' else '' }}"><span>⌂</span>Обзор</a>
+      <a href="{{ url_for('services') }}" class="{{ 'active' if request.endpoint in ['services','service_new','service_edit','service_detail'] else '' }}"><span>▤</span>Справочник</a>
+      <a href="{{ url_for('reports') }}" class="{{ 'active' if request.endpoint in ['reports','export_report'] else '' }}"><span>▥</span>Отчётность</a>
+      <a href="{{ url_for('history') }}" class="{{ 'active' if request.endpoint == 'history' else '' }}"><span>◷</span>История изменений</a>
+      {% if current_user.role == 'admin' %}<a href="{{ url_for('users') }}" class="{{ 'active' if request.endpoint == 'users' else '' }}"><span>♙</span>Пользователи</a>{% endif %}
+    </nav>
+    <div class="user-actions"><div class="user-chip"><span class="avatar">{{ current_user.full_name[:1]|upper }}</span><span><b>{{ current_user.full_name }}</b><small>{{ 'Администратор' if current_user.role == 'admin' else 'Пользователь' }}</small></span></div><a class="header-logout" href="{{ url_for('logout') }}" title="Выйти">↗</a></div>
+  </header>
+  <main class="main-area">
+    <section class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+    <footer class="footer">Справочник экстренных служб <span>•</span> Учебная информационная система</footer>
+  </main>
+</div>
+{% else %}
+<div class="login-layout"><main class="login-main">
+  <div class="login-brand"><span class="brand-mark">✚</span><span><b>Службы</b><small>единый справочник</small></span></div>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+  {% block auth_content %}{% endblock %}
+  <div class="login-caption">Система ведения списка телефонов экстренных служб</div>
+</main></div>
+{% endif %}
+<script>
+function copyPhone(phone) { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(phone).then(showCopyMessage); } else { const f=document.createElement('textarea'); f.value=phone; document.body.appendChild(f); f.select(); document.execCommand('copy'); f.remove(); showCopyMessage(); } }
+function showCopyMessage(){const t=document.getElementById('copy-toast');if(t){t.classList.add('visible');setTimeout(()=>t.classList.remove('visible'),1800)}}
+</script><div id="copy-toast" class="copy-toast">Номер скопирован</div>
+</body></html>

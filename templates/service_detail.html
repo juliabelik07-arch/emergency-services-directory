@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ service.name }} — Службы{% endblock %}
+{% block page_heading %}Карточка службы{% endblock %}
+{% block content %}
+<div class="page-intro"><div><div class="eyebrow">ПОДРОБНАЯ ИНФОРМАЦИЯ</div><h1>{{ service.name }}</h1><p class="muted">Карточка контактной записи в справочнике.</p></div><a class="btn outline" href="{{ url_for('services') }}">← К справочнику</a></div>
+<div class="detail-layout">
+  <section class="panel detail-main">
+    <div class="detail-category">{{ service.category }}</div>
+    <div class="detail-phone-label">КОНТАКТНЫЙ ТЕЛЕФОН</div>
+    <div class="detail-phone">{{ service.phone }}</div>
+    <div class="detail-actions"><button class="btn primary" type="button" onclick="copyPhone({{ service.phone|tojson }})">▣ Скопировать номер</button><a class="btn outline" href="tel:{{ service.phone }}">Позвонить</a></div>
+    <div class="detail-divider"></div>
+    <div class="detail-field"><span>Адрес / расположение</span><b>{{ service.address or 'Не указан' }}</b></div>
+    <div class="detail-field"><span>Примечания</span><b>{{ service.notes or 'Нет дополнительных примечаний' }}</b></div>
+  </section>
+  <aside class="panel meta-panel">
+    <h3>Сведения о записи</h3>
+    <div class="meta-item"><span>Идентификатор</span><b>#{{ service.id }}</b></div>
+    <div class="meta-item"><span>Дата создания</span><b>{{ service.created_at }}</b></div>
+    <div class="meta-item"><span>Последнее изменение</span><b>{{ service.updated_at }}</b></div>
+    {% if current_user.role == 'admin' %}
+    <div class="meta-actions"><a class="btn dark full" href="{{ url_for('service_edit', service_id=service.id) }}">✎ Редактировать</a><form method="post" action="{{ url_for('service_delete', service_id=service.id) }}" onsubmit="return confirm('Удалить эту запись?')"><button class="btn danger full" type="submit">Удалить запись</button></form></div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}
